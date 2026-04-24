@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南京财经大学专业选择测评</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif}
+html,body{height:100%}
+body {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e40af 100%);
+  background-attachment: fixed;
+  color: #222;
+  padding-bottom: 60px;
+  line-height: 1.6;
+}
+.music-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.collapse-btn {
+    width: 100%;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 16px;
+    text-align: left;
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+.collapse-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    margin-top: 8px;
+}
+.collapse-content.show {
+    padding: 22px;
+    max-height: 3000px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.15);
+}
+.photo-box {
+    margin: 14px 0;
+    text-align: center;
+}
+.photo-box img {
+    max-width: 100%;
+    border-radius: 14px;
+    max-height: 380px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.photo-box p {
+    font-size:14px;
+    color:#666;
+    margin-top:6px;
+}
+.table-container {
+    width: 100%;
+    overflow: auto;
+    padding: 5px;
+}
+table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+}
+th, td {
+    padding: 14px 10px;
+    text-align: center;
+    border: 1px solid #eee;
+    white-space: nowrap;
+}
+th {
+    background: #3b82f6;
+    color: #fff;
+}
+tr:nth-child(even) {
+    background: #f8f9fa;
+}
+.mbti-modal{
+  display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.6); z-index:9999;
+}
+.mbti-box{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  background:#fff; width:92%; max-width:500px; border-radius:16px; padding:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+.mbti-title{font-size:18px; font-weight:bold; color:#2563eb; margin-bottom:16px; text-align:center}
+.mbti-q{font-size:16px; margin-bottom:16px; line-height:1.6; color:#000}
+.mbti-btn{
+  width:100%; padding:14px; margin:6px 0; border:none; border-radius:10px;
+  background:#2563eb; color:white; font-size:16px; cursor:pointer;
+}
+.mbti-close{background:#64748b;}
+.header{
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  color:#fff;
+  padding:32px 16px;
+  text-align:center;
+  border-radius:20px;
+  margin:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.1);
+}
+.header h1{font-size:26px;margin-bottom:8px}
+.header p{text-align:center;max-width:700px;margin:0 auto;line-height:1.7;font-size:15px;opacity:.9}
+.banner{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  padding:12px 16px;
+  text-align:center;
+  font-size:14px;
+  color:#fff;
+  margin:10px;
+  border-radius:12px;
+}
+.container{max-width:800px;margin:0 auto;padding:0 14px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;margin-bottom:9px;font-size:15px}
+.form-group select,
+.form-group input[type="date"] {
+  width: 100%;
+  height: 44px !important;
+  padding: 0 14px !important;
+  border: 1px solid #e0e6ed;
+  border-radius: 12px;
+  font-size: 15px;
+  background: #fff;
+  outline: none;
+  line-height: 44px !important;
+  box-sizing: border-box;
+}
+.test-btn{
+  display: inline-block;
+  color:#2563eb;
+  background:#eff6ff;
+  border: none;
+  padding:8px 12px;
+  border-radius:8px;
+  margin-top:8px;
+  cursor:pointer;
+  font-size:13px;
+}
+.btn{
+  background:#2563eb;
+  color:#fff;
+  border:none;
+  padding:18px;
+  width:100%;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-bottom:12px;
+  transition:0.3s;
+}
+.btn:hover{background:#1d4ed8}
+.btn-reset{background:#64748b;margin-top:6px}
+.btn-share{background:#0ea5e9;margin-top:6px}
+.result{display:none;margin-top:24px}
+.major-item{padding:22px;border-left:6px solid #2563eb;background:#f8fafc;border-radius:12px;margin-bottom:16px;position:relative}
+.major-rank{position:absolute;top:14px;right:18px;background:#2563eb;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+.major-name{font-weight:bold;font-size:17px;margin-bottom:10px}
+.stars{color:#f59e0b;margin:8px 0}
+.major-policy{font-size:12px;color:#2563eb;background:#eff6ff;padding:6px 10px;border-radius:6px;display:inline-block;margin-bottom:8px}
+.major-pro{font-size:14px;color:#059669;margin:5px 0}
+.major-con{font-size:14px;color:#ef4444;margin:5px 0}
+.major-student{font-size:13px;color:#444;background:#f0f7ff;padding:6px 10px;border-radius:6px;margin:6px 0}
+.footer{
+  text-align:center;
+  padding:26px;
+  font-size:13px;
+  color:#fff;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  margin-top:40px;
+  border-radius:20px;
+  margin:20px 10px;
+}
+.view-count{text-align:right;font-size:13px;color:#fff;margin-top:12px;font-weight:bold}
+.optional{font-size:12px;color:#666;margin-left:6px}
+.save-notice{font-size:12px;color:#0284c7;margin-top:8px}
+.team-info{margin-top:12px;line-height:1.8}
+.team-info h3{color:#2563eb;margin-bottom:10px}
+.team-info p{margin:6px 0}
+.team-info .section{margin-bottom:20px;}
+
+/* ========== 优化后的链接样式 ========== */
+.team-link {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 8px 0;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid #dbeafe;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    user-select: none;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.team-link:hover {
+    background: #2563eb;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+}
+.team-link:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+}
+.team-link.loading {
+    opacity: 0.8;
+    pointer-events: none;
+}
+.team-link.loading::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    border-top-color: transparent;
+    margin-left: 8px;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.link-tip {
+    font-size: 12px;
+    color: #666;
+    margin-top: 6px;
+    font-style: italic;
+    background: #f8f9fa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+}
+.copy-link-btn {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+    color: #475569;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: all 0.2s ease;
+}
+.copy-link-btn:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+/* ========== 新增：成员按钮样式 ========== */
+.member-btn {
+    display: inline-block;
+    width: calc(50% - 8px);
+    padding: 16px 12px;
+    margin: 0 4px 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.member-btn.zheng {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+}
+.member-btn.chen {
+    background: linear-gradient(135deg, #db2777, #ec4899);
+}
+.member-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+.member-btn:active {
+    transform: translateY(0);
+}
+
+/* ========== 新增：成员详情弹窗样式 ========== */
+.member-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 99999; /* 比MBTI弹窗层级更高 */
+    overflow-y: auto;
+    padding: 20px;
+}
+.member-modal-content {
+    max-width: 700px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+.close-member-modal {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    border: none;
+    font-size: 20px;
+    color: #64748b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+.close-member-modal:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+.modal-member-info {
+    padding: 8px 0;
+}
+.modal-member-info h3 {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #eee;
+}
+.modal-member-info .photo-box img {
+    max-height: 350px;
+}
+
+/* ========== 响应式适配补充 ========== */
+@media (max-width: 768px) {
+    .member-btn {
+        width: 100%;
+        margin: 0 0 12px 0;
+    }
+    .member-modal-content {
+        margin: 10px auto;
+        padding: 16px;
+    }
+    .modal-member-info .photo-box img {
+        max-height: 280px;
+    }
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://www.melodyloops.com/music/demo/gentle-piano.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-toggle" id="musicBtn" onclick="toggleMusic()">🔊</button>
+
+<div class="header">
+  <h1>南京财经大学专业选择测评</h1>
+  <p>基于性格、兴趣、能力多维度匹配，为你推荐最适合的南财专业方向</p>
+</div>
+<div class="banner">仅作参考 · 仙林校区 · 小地球图书馆出品</div>
+
+<div class="container">
+
+<button class="collapse-btn" onclick="toggleCollapse('teamContent')">👥 关于我们 · 团队介绍</button>
+<div class="collapse-content" id="teamContent">
+  <div class="team-info">
+    <div class="section">
+      <h3>📌 关于我们</h3>
+      <p>我们是来自南京财经大学的两名普通在校学生，打造这款免费实用测评工具，帮助同学少走弯路。</p>
+
+      <div class="photo-box">
+        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/daf8f88bdf9745239d2441f40a4973f2.jpg~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&rcl=2026042221540861B161B61C1CDE63C903&rrcfp=8a172a1a&x-expires=1777470848&x-signature=PuiNChEgC6mIi9vyMP4v6NS%2FUxA%3D" alt="院系杯羽毛球第三名">
+        <p>🏆 院系杯羽毛球团体赛 · 第三名</p>
+      </div>
+
+    </div>
+
+    <!-- ========== 新增：成员详情按钮区域 ========== -->
+    <div class="section" style="text-align: center; padding: 20px 0;">
+      <h3>👤 团队成员详情</h3>
+      <p style="margin-bottom: 16px; color: #666;">点击查看成员完整介绍（链接打不开时可直接查看）</p>
+      <button class="member-btn zheng" onclick="openModal('zhengModal')">
+        📖 查看郑撼详情
+      </button>
+      <button class="member-btn chen" onclick="openModal('chenModal')">
+        📖 查看陈蕾详情
+      </button>
+    </div>
+
+    <div class="section">
+      <h3>👤 成员：郑撼</h3>
+      <p>• 个人链接：</p>
+      <a href="https://monumental-palmier-52bd39.netlify.app" target="_blank" class="team-link" id="link-zheng" onclick="return checkAndOpenLink(this)">
+        🔗 点击访问郑撼的个人页面
+      </a>
+      <button class="copy-link-btn" onclick="copyLink('https://monumental-palmier-52bd39.netlify.app')">复制链接</button>
+      <div class="link-tip">若链接无法打开，可复制地址手动访问</div>
+    </div>
+
+    <div class="section">
+      <h3>👤 成员：陈蕾</h3>
+      <p>• 个人链接：</p>
+      <a href="https://shiny-starburst-b6e691.netlify.app" target="_blank" class="team-link" id="link-chen" onclick="return checkAndOpenLink(this)">
+        🔗 点击访问陈蕾的个人页面
+      </a>
+      <button class="copy-link-btn" onclick="copyLink('https://shiny-starburst-b6e691.netlify.app')">复制链接</button>
+      <div class="link-tip">若链接无法打开，可复制地址手动访问</div>
+    </div>
+
+    <div class="section">
+      <h3>🎯 我们的初衷</h3>
+      <p>不夸大、不误导、不收费，只做一个纯粹、有用、可信的小工具。</p>
+    </div>
+  </div>
+</div>
+
+<button class="collapse-btn" onclick="toggleCollapse('tableContent')">📊 南财专业详细对比表</button>
+<div class="collapse-content" id="tableContent">
+  <div class="table-container">
+    <table>
+      <tr>
+        <th>专业名称</th>
+        <th>学习难度</th>
+        <th>适合人群</th>
+        <th>就业方向</th>
+        <th>考公优势</th>
+        <th>考研适配</th>
+      </tr>
+      <tr>
+        <td>会计学</td>
+        <td>⭐⭐⭐⭐</td>
+        <td>细心、耐心、严谨</td>
+        <td>财务、审计、银行、税务</td>
+        <td>⭐⭐⭐⭐⭐</td>
+        <td>高</td>
+      </tr>
+      <tr>
+        <td>审计学</td>
+        <td>⭐⭐⭐⭐</td>
+        <td>细致、逻辑强、稳重</td>
+        <td>会计师事务所、内审、政府审计</td>
+        <td>⭐⭐⭐⭐⭐</td>
+        <td>高</td>
+      </tr>
+      <tr>
+        <td>金融科技</td>
+        <td>⭐⭐⭐⭐⭐</td>
+        <td>数学好、喜欢技术、新潮</td>
+        <td>金融科技、银行科技部、量化</td>
+        <td>⭐⭐⭐</td>
+        <td>极高</td>
+      </tr>
+      <tr>
+        <td>经济统计学</td>
+        <td>⭐⭐⭐⭐⭐</td>
+        <td>理性、数学强、爱分析</td>
+        <td>数据分析、券商、咨询、互联网</td>
+        <td>⭐⭐⭐⭐</td>
+        <td>极高</td>
+      </tr>
+      <tr>
+        <td>数字经济</td>
+        <td>⭐⭐⭐</td>
+        <td>灵活、喜欢新经济、互联网</td>
+        <td>电商、运营、数字化岗位</td>
+        <td>⭐⭐⭐</td>
+        <td>高</td>
+      </tr>
+      <tr>
+        <td>国际经济与贸易</td>
+        <td>⭐⭐⭐</td>
+        <td>外向、英语好、爱交流</td>
+        <td>外贸、跨境、外企、关务</td>
+        <td>⭐⭐⭐</td>
+        <td>中</td>
+      </tr>
+      <tr>
+        <td>财政学类</td>
+        <td>⭐⭐⭐</td>
+        <td>求稳、擅长背诵、文字好</td>
+        <td>税务、财政、国企、事业单位</td>
+        <td>⭐⭐⭐⭐⭐</td>
+        <td>中高</td>
+      </tr>
+      <tr>
+        <td>工商管理</td>
+        <td>⭐⭐</td>
+        <td>沟通强、爱管理、随和</td>
+        <td>人力、行政、运营、管理</td>
+        <td>⭐⭐⭐</td>
+        <td>中</td>
+      </tr>
+      <tr>
+        <td>质量管理工程</td>
+        <td>⭐⭐⭐</td>
+        <td>严谨、工科思维、稳定</td>
+        <td>品控、供应链、制造业、体系</td>
+        <td>⭐⭐⭐</td>
+        <td>中</td>
+      </tr>
+      <tr>
+        <td>粮食工程</td>
+        <td>⭐⭐⭐</td>
+        <td>踏实、务实、求稳</td>
+        <td>粮食集团、食品、储备系统</td>
+        <td>⭐⭐⭐⭐</td>
+        <td>中</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<button class="collapse-btn" onclick="toggleCollapse('formContent')">📝 个人信息填写</button>
+<div class="collapse-content" id="formContent">
+  <div class="form-group">
+    <label>年级</label>
+    <select id="grade">
+      <option value="">请选择</option><option>大一</option><option>大二</option><option>大三</option><option>大四</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>出生日期（自动算星座）</label>
+    <input type="date" id="birthday" onchange="autoConstellation()">
+  </div>
+  <div class="form-group">
+    <label>星座</label>
+    <select id="constellation">
+      <option value="">请选择星座</option>
+      <option>白羊座</option><option>金牛座</option><option>双子座</option>
+      <option>巨蟹座</option><option>狮子座</option><option>处女座</option>
+      <option>天秤座</option><option>天蝎座</option><option>射手座</option>
+      <option>摩羯座</option><option>水瓶座</option><option>双鱼座</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>MBTI</label>
+    <select id="mbti">
+      <option value="">请选择MBTI</option><option>ISTJ</option><option>ISFJ</option><option>INFJ</option><option>INTJ</option>
+      <option>ISTP</option><option>ISFP</option><option>INFP</option><option>INTP</option>
+      <option>ESTP</option><option>ESFP</option><option>ENFP</option><option>ENTP</option>
+      <option>ESTJ</option><option>ESFJ</option><option>ENFJ</option><option>ENTJ</option>
+    </select>
+    <button class="test-btn" onclick="startMbtiTest()">不知道？16题专业快速测试</button>
+  </div>
+  <div class="form-group">
+    <label>未来方向 <span class="optional">(选填)</span></label>
+    <select id="goal">
+      <option value="">暂不选择</option><option>就业优先</option><option>考公/国企</option><option>考研深造</option><option>留学</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>擅长科目 <span class="optional">(选填)</span></label>
+    <select id="skill">
+      <option value="">暂不选择</option><option>数学/逻辑</option><option>记忆/背诵</option><option>写作/表达</option><option>英语/涉外</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>兴趣方向 <span class="optional">(选填)</span></label>
+    <select id="interest">
+      <option value="">暂不选择</option><option>财务/审计</option><option>金融/投资</option><option>数据/分析</option>
+      <option>外贸/跨境</option><option>管理/行政</option><option>食品/粮食</option>
+    </select>
+  </div>
+
+  <button class="btn" onclick="doRecommend()">生成专业推荐</button>
+  <button class="btn btn-reset" onclick="resetAll()">重置所有选项</button>
+  <button class="btn btn-share" onclick="copyResult()" style="display:none" id="copyBtn">一键复制推荐结果</button>
+  <div class="save-notice">💾 你的信息会自动保存，刷新不丢失</div>
+  <div class="view-count" id="viewCount">累计阅览：0 次</div>
+</div>
+
+<div class="result" id="result">
+  <div style="background:#fff; border-radius:18px; padding:22px; box-shadow:0 8px 24px rgba(0,0,0,0.15);">
+    <div style="font-size:19px;font-weight:bold;margin-bottom:20px;color:#2563eb;border-left:5px solid #2563eb;padding-left:12px">你的专属专业匹配结果</div>
+    <div id="list"></div>
+  </div>
+</div>
+
+</div>
+<div class="footer">南京财经大学 · 仙林校区 · 专业选择测评工具</div>
+
+<!-- MBTI测试弹窗 -->
+<div class="mbti-modal" id="mbtiModal">
+  <div class="mbti-box">
+    <div class="mbti-title">MBTI专业测试（16题）</div>
+    <div class="mbti-q" id="mbtiQuestion"></div>
+    <button class="mbti-btn" onclick="answerMbti('A')">A</button>
+    <button class="mbti-btn" onclick="answerMbti('B')">B</button>
+    <button class="mbti-btn mbti-close" onclick="closeMbti()">关闭</button>
+  </div>
+</div>
+
+<!-- ========== 新增：郑撼详情弹窗 ========== -->
+<div class="member-modal" id="zhengModal">
+  <div class="member-modal-content">
+    <button class="close-member-modal" onclick="closeModal('zhengModal')">×</button>
+    <div class="modal-member-info" style="background:#f0f7ff; padding:20px; border-radius:14px;">
+      <h3 style="color:#1d4ed8; font-size:18px;">👤 成员：郑撼</h3>
+      
+      <div class="photo-box">
+        <img src="https://picsum.photos/id/1005/800/500" alt="郑撼" style="border-radius:14px; max-height:400px;">
+      </div>
+
+      <p style="margin-top:12px;"><strong>身份：</strong>南京财经大学在校学生 | 项目负责人</p>
+      <p><strong>定位：</strong>专业挖土机 · 数据狂魔 · 逻辑天花板 · 避坑大师</p>
+      <p><strong>擅长：</strong>专业政策拆解、数据整理、信息对比、难度分析</p>
+      <p><strong>负责：</strong>测评系统逻辑搭建、专业信息核实、内容准确性把控</p>
+      <p><strong>特点：</strong>做事严谨、追求真实、耐心拉满、图书馆常驻选手</p>
+      
+      <p><strong>🏸 羽毛球经历：</strong></p>
+      <p>团队主力输出，院系杯获奖选手，球场实力派，团队最强进攻点！</p>
+      
+      <div class="photo-box">
+        <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/b1b7c089a1ff4a7c8a5305169d8208c4.jpg~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&rcl=2026042313321446596AAD6B52D3A174C2&rrcfp=8a172a1a&x-expires=1777527135&x-signature=0tyRXa0V4owB9lFAcehCWH0SvEY%3D" style="border-radius:14px; max-height:260px;" alt="羽毛球比赛实拍">
+        <p>🏆 院系杯羽毛球团体赛 · 比赛现场</p>
+      </div>
+
+      <p><strong>人生信条：</strong>不选最贵的，只选最对的！用真实信息帮大家少走弯路。</p>
+      <p><strong>项目链接：</strong> <a href="https://monumental-palmier-52bd39.netlify.app" target="_blank" style="color:#1d4ed8; text-decoration:none;">monumental-palmier-52bd39.netlify.app</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 新增：陈蕾详情弹窗 ========== -->
+<div class="member-modal" id="chenModal">
+  <div class="member-modal-content">
+    <button class="close-member-modal" onclick="closeModal('chenModal')">×</button>
+    <div class="modal-member-info" style="background:#fef2f8; padding:20px; border-radius:14px;">
+      <h3 style="color:#db2777; font-size:18px;">👤 成员：陈蕾</h3>
+      
+      <div class="photo-box">
+        <img src="https://picsum.photos/id/1027/800/500" alt="陈蕾" style="border-radius:14px; max-height:400px;">
+      </div>
+
+      <p style="margin-top:12px;"><strong>身份：</strong>南京财经大学在校学生 | 文案与体验设计</p>
+      <p><strong>定位：</strong>暖心小天使 · 人间观察员 · 气氛担当 · 情绪价值拉满</p>
+      <p><strong>擅长：</strong>文案优化、体验打磨、学生视角表达、温暖治愈</p>
+      <p><strong>负责：</strong>专业文案撰写、页面体验优化、内容亲和力打磨</p>
+      <p><strong>特点：</strong>温柔细心、超懂同学、热爱分享、耐心满分</p>
+      
+      <p><strong>🏸 羽毛球经历：</strong></p>
+      <p>团队最佳默契搭档，快乐羽毛球选手，团队气氛组担当，配合超稳！</p>
+      
+      <div class="photo-box">
+        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/74edd6157bef4a438468a7ea9c889b4b.jpg~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&rcl=2026042313321446596AAD6B52D3A174C2&rrcfp=8a172a1a&x-expires=1777527135&x-signature=HAabk0q8OEN4ZtXvyNgGjQzFSfQ%3D" style="border-radius:14px; max-height:260px;" alt="羽毛球奖杯实拍">
+        <p>🏆 2025-2026院系杯羽毛球团体赛 · 季军</p>
+      </div>
+
+      <p><strong>心愿：</strong>希望每一位同学都能选到让自己开心、适合自己的专业～</p>
+      <p><strong>项目链接：</strong> <a href="https://shiny-starburst-b6e691.netlify.app" target="_blank" style="color:#db2777; text-decoration:none;">shiny-starburst-b6e691.netlify.app</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+let bgMusic = document.getElementById('bgMusic');
+let musicBtn = document.getElementById('musicBtn');
+let isPlaying = false;
+function toggleMusic() {
+  if (isPlaying) { bgMusic.pause(); musicBtn.innerHTML = "🔇"; }
+  else { bgMusic.play(); musicBtn.innerHTML = "🔊"; }
+  isPlaying = !isPlaying;
+}
+document.addEventListener('click',()=>{if(!isPlaying){bgMusic.play();isPlaying=true;musicBtn.innerHTML="🔊";}},{once:true});
+function toggleCollapse(id){document.getElementById(id).classList.toggle("show");}
+
+// ========== 核心优化：链接处理函数 ==========
+function checkAndOpenLink(linkElement) {
+  const url = linkElement.href;
+  const linkId = linkElement.id;
+  
+  linkElement.classList.add('loading');
+  
+  setTimeout(() => {
+    linkElement.classList.remove('loading');
+  }, 1000);
+  
+  console.log(`尝试打开链接：${url}`);
+  
+  setTimeout(() => {
+    fetch(url, { method: 'HEAD', mode: 'no-cors' })
+      .catch(err => {
+        console.warn(`链接可能无法访问：${url}`, err);
+        alert(`⚠️ 检测到链接可能无法访问，你可以：
+1. 点击"复制链接"手动在浏览器打开
+2. 检查网络连接
+3. 点击"查看成员详情"按钮直接查看信息`);
+      });
+  }, 2000);
+  
+  return true;
+}
+
+/**
+ * 一键复制链接功能
+ * @param {string} url 要复制的链接地址
+ */
+function copyLink(url) {
+  try {
+    navigator.clipboard.writeText(url)
+      .then(() => {
+        alert(`✅ 链接已复制：${url}`);
+      })
+      .catch(err => {
+        const textarea = document.createElement('textarea');
+        textarea.value = url;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        alert(`✅ 链接已复制：${url}`);
+      });
+  } catch (err) {
+    alert(`❌ 复制失败，请手动复制：${url}`);
+    console.error('复制链接失败：', err);
+  }
+}
+
+// ========== 新增：弹窗控制函数 ==========
+function openModal(modalId) {
+  const modal = document.getElementById(modalId);
+  modal.style.display = "block";
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(modalId) {
+  const modal = document.getElementById(modalId);
+  modal.style.display = "none";
+  document.body.style.overflow = "auto";
+}
+
+// 点击弹窗外部关闭
+window.onclick = function(event) {
+  if (event.target.classList.contains('member-modal')) {
+    event.target.style.display = "none";
+    document.body.style.overflow = "auto";
+  }
+}
+
+let mbtiAns = [0,0,0,0], qIndex = 0;
+const questions = [
+  {q:"1. 聚会后你更倾向？\nA.充满活力，想继续社交\nB.感到疲惫，需要独处恢复",t:0},
+  {q:"2. 沟通时你更？\nA.直接表达，开门见山\nB.委婉含蓄，照顾情绪",t:0},
+  {q:"3. 你更擅长？\nA.多人场合活跃气氛\nB.一对一深度交流",t:0},
+  {q:"4. 你更关注？\nA.外部环境与人\nB.内心想法与感受",t:0},
+  {q:"5. 学习时你更相信？\nA.事实、经验、细节\nB.直觉、灵感、规律",t:1},
+  {q:"6. 你更喜欢？\nA.实际可落地的事\nB.创意与可能性",t:1},
+  {q:"7. 描述事物你更？\nA.具体、写实\nB.抽象、概括",t:1},
+  {q:"8. 你更关注？\nA.当下现实\nB.未来方向",t:1},
+  {q:"9. 做决定更看重？\nA.逻辑、道理、公平\nB.感受、人情、和谐",t:2},
+  {q:"10. 批评时你更？\nA.直接客观\nB.委婉温和",t:2},
+  {q:"11. 你更重视？\nA.对错与原则\nB.关系与和谐",t:2},
+  {q:"12. 解决问题更依赖？\nA.理性分析\nB.情感共鸣",t:2},
+  {q:"13. 生活更偏向？\nA.计划清晰、按部就班\nB.灵活随意、随遇而安",t:3},
+  {q:"14. 任务更倾向？\nA.提前完成\nB.临近完成",t:3},
+  {q:"15. 你更喜欢？\nA.秩序整洁\nB.自由随性",t:3},
+  {q:"16. 结束更安心？\nA.确定结论\nB.保留选择",t:3}
+];
+function startMbtiTest(){mbtiAns=[0,0,0,0];qIndex=0;document.getElementById('mbtiModal').style.display='block';showQuestion();}
+function showQuestion(){if(qIndex>=questions.length){let mbti=(mbtiAns[0]>=2?'E':'I')+(mbtiAns[1]>=2?'S':'N')+(mbtiAns[2]>=2?'T':'F')+(mbtiAns[3]>=2?'J':'P');document.getElementById('mbti').value=mbti;saveForm();alert('✅ 测试完成！你的MBTI：'+mbti);closeMbti();return;}document.getElementById('mbtiQuestion').innerText=questions[qIndex].q;}
+function answerMbti(v){v=='A'?mbtiAns[questions[qIndex].t]++:mbtiAns[questions[qIndex].t]--;qIndex++;showQuestion();}
+function closeMbti(){document.getElementById('mbtiModal').style.display='none';}
+
+let resultText='';
+function updateViews(){let t=+localStorage.getItem('nufe_total_views')||0;t++;localStorage.setItem('nufe_total_views',t);document.getElementById('viewCount').innerText='累计阅览：'+t+' 次';}
+updateViews();
+function saveForm(){localStorage.setItem('nufe_form_save',JSON.stringify({grade:document.getElementById('grade').value,birthday:document.getElementById('birthday').value,constellation:document.getElementById('constellation').value,mbti:document.getElementById('mbti').value,goal:document.getElementById('goal').value,skill:document.getElementById('skill').value,interest:document.getElementById('interest').value}));}
+function loadForm(){let d=JSON.parse(localStorage.getItem('nufe_form_save')||'{}');document.getElementById('grade').value=d.grade||'';document.getElementById('birthday').value=d.birthday||'';document.getElementById('constellation').value=d.constellation||'';document.getElementById('mbti').value=d.mbti||'';document.getElementById('goal').value=d.goal||'';document.getElementById('skill').value=d.skill||'';document.getElementById('interest').value=d.interest||'';}
+window.onload=loadForm;
+function autoConstellation(){let b=document.getElementById('birthday').value,c=document.getElementById('constellation');if(!b){c.value='';saveForm();return;}let d=new Date(b),m=d.getMonth()+1,day=d.getDate(),arr=['摩羯座','水瓶座','双鱼座','白羊座','金牛座','双子座','巨蟹座','狮子座','处女座','天秤座','天蝎座','射手座','摩羯座'],days=[20,19,21,20,21,21,22,23,23,23,22,22];c.value=arr[m-(day<days[m-1]?1:0)];saveForm();}
+function doRecommend(){saveForm();let g=document.getElementById('grade').value,mbti=document.getElementById('mbti').value,star=document.getElementById('constellation').value,interest=document.getElementById('interest').value;if(!g||!mbti||!star){alert('请填写：年级 + 星座 + MBTI');return;}let goal=document.getElementById('goal').value,skill=document.getElementById('skill').value;
+const majors=[
+{name:"会计学（国家级一流）",policy:"国企/事务所刚需，考公岗位多",desc:"南财王牌专业，国家级一流本科专业，对接四大、银行、央企财务岗，证书路径清晰，大一可准备初级会计，就业极稳。",student:"学习强度：中高 | 男女比例：女多男少 | 实习：银行/企业财务/事务所",pro:"岗位多、越老越吃香、考公优势大",con:"考证多、初期重复工作多"},
+{name:"审计学（特色优势）",policy:"国家审计、内部审计人才紧缺",desc:"南财传统优势学科，适合政府审计、国企内审、事务所，稳定性强，对口公务员岗位丰富。",student:"学习强度：中高 | 细致要求高 | 实习：审计局/会计师事务所",pro:"体制内友好、薪资稳健、社会需求大",con:"细致度要求高、加班较多"},
+{name:"金融科技",policy:"数字金融国家战略方向",desc:"金融+AI+大数据，匹配银行科技岗、互联网金融、量化领域，南财重点建设专业，就业薪资偏高。",student:"学习强度：高 | 数学编程多 | 实习：金融科技公司/银行科技部",pro:"前沿赛道、跨界竞争力强、起薪高",con:"数学与编程要求较高"},
+{name:"经济统计学",policy:"数据要素市场人才紧缺",desc:"数据分析、统计建模能力强，适合券商、咨询、互联网运营分析，考研考公选择极广。",student:"学习强度：高 | 数学为主 | 实习：券商/数据分析/咨询",pro:"就业面宽、深造优势明显、刚需岗位",con:"数学难度大、偏理性枯燥"},
+{name:"数字经济",policy:"数字中国重点产业方向",desc:"贴合电商、平台经济、产业数字化，适合长三角互联网、新媒体、运营类岗位，灵活度高。",student:"学习强度：中 | 实践多 | 实习：电商/互联网运营/新媒体",pro:"新兴赛道、创业友好、岗位增长快",con:"课程较新、需主动实践"},
+{name:"国际经济与贸易",policy:"一带一路+跨境电商扩容",desc:"涉外经济、跨境运营、外贸企业需求稳定，英语能力加分，适合外向型学生。",student:"学习强度：中 | 英语重要 | 实习：外贸公司/跨境电商",pro:"涉外机会多、发展空间广",con:"受国际环境波动影响"},
+{name:"财政学类",policy:"财税体制改革人才刚需",desc:"税务、财政、国资岗位对口，考公优势极强，适合追求稳定的学生。",student:"学习强度：中 | 背诵多 | 实习：税务局/财政相关单位",pro:"体制内岗位多、工作稳定",con:"对口岗位集中体制内"},
+{name:"工商管理（人力资源方向）",policy:"企业组织管理常态化需求",desc:"适合企业人事、行政、运营，沟通协调要求高，工作环境轻松稳定。",student:"学习强度：低 | 沟通多 | 实习：企业人事/行政",pro:"就业门槛适中、发展平稳",con:"起薪一般、晋升看经验"},
+{name:"质量管理工程",policy:"制造业升级质量管控刚需",desc:"南财特色专业，适合企业品控、供应链、体系管理，国企制造业需求稳定。",student:"学习强度：中 | 小众精品 | 实习：制造业/供应链/品控",pro:"就业稳定、竞争小",con:"认知度相对小众"},
+{name:"粮食工程",policy:"粮食安全国家战略",desc:"食品、粮食、储备系统对口，国企与事业单位岗位稳定，南财王牌特色专业。",student:"学习强度：中 | 特色鲜明 | 实习：粮食集团/储备系统",pro:"政策扶持、就业稳定",con:"行业相对传统"}
+];
+let score={};majors.forEach(m=>{let s=50;if(["ISTJ","ISFJ","ESTJ","ESFJ"].includes(mbti)&&["会计学","审计学","财政学类"].includes(m.name))s+=15;if(["INTJ","INTP","ENTJ","ENTP"].includes(mbti)&&["金融科技","经济统计学"].includes(m.name))s+=15;if(["ENFP","ESFP","ESTP"].includes(mbti)&&["数字经济","国际经济与贸易"].includes(m.name))s+=12;if(goal==="考公/国企"&&["会计学","审计学","财政学类","质量管理工程"].includes(m.name))s+=10;if(goal==="就业优先"&&["金融科技","数字经济","会计学"].includes(m.name))s+=8;if(goal==="考研深造"&&["经济统计学","数字经济"].includes(m.name))s+=9;if(skill==="数学/逻辑"&&["金融科技","经济统计学"].includes(m.name))s+=7;if(skill==="记忆/背诵"&&["会计学","审计学","财政学类"].includes(m.name))s+=7;if(skill==="英语/涉外"&&["国际经济与贸易"].includes(m.name))s+=8;const logic=["摩羯座","处女座","金牛座","天蝎座"];const creative=["双子座","射手座","水瓶座","双鱼座"];const social=["狮子座","天秤座","白羊座","巨蟹座"];if(logic.includes(star)&&["会计学","审计学","经济统计学"].includes(m.name))s+=6;if(creative.includes(star)&&["数字经济","金融科技"].includes(m.name))s+=6;if(social.includes(star)&&["国际经济与贸易","工商管理"].includes(m.name))s+=6;if(skill==="数学/逻辑"&&["工商管理","粮食工程"].includes(m.name))s-=5;if(skill==="记忆/背诵"&&["金融科技","经济统计学"].includes(m.name))s-=5;if(interest==="财务/审计"&&["会计学","审计学"].includes(m.name))s+=8;if(interest==="金融/投资"&&["金融科技"].includes(m.name))s+=8;if(interest==="数据/分析"&&["经济统计学"].includes(m.name))s+=8;if(interest==="外贸/跨境"&&["国际经济与贸易"].includes(m.name))s+=8;if(interest==="管理/行政"&&["工商管理"].includes(m.name))s+=8;if(interest==="食品/粮食"&&["粮食工程"].includes(m.name))s+=8;score[m.name]=s;});majors.sort((a,b)=>score[b.name]-score[a.name]);let html='';resultText="【南京财经大学专业匹配推荐】\n\n";majors.forEach((m,i)=>{const starNum=Math.round(score[m.name]/10);html+=`<div class="major-item"><div class="major-rank">${i+1}</div><div class="major-name">${m.name}</div><div class="stars">${'★'.repeat(starNum)}${'☆'.repeat(10-starNum)}</div><div class="major-policy">${m.policy}</div><div class="major-student">🧑‍🎓 学生向：${m.student}</div><div class="major-desc">${m.desc}</div><div class="major-pro">✔ 优势：${m.pro}</div><div class="major-con">✘ 提醒：${m.con}</div></div>`;resultText+=`${i+1}. ${m.name}\n适配评分：${starNum}星\n${m.student}\n${m.desc}\n优势：${m.pro}\n提醒：${m.con}\n\n`;});document.getElementById('list').innerHTML=html;document.getElementById('result').style.display='block';document.getElementById('copyBtn').style.display='block';}
+function copyResult(){if(!resultText){alert('请先生成推荐结果！');return;}const t=document.createElement('textarea');t.value=resultText;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);alert('✅ 复制成功！');}
+function resetAll(){document.getElementById('grade').value='';document.getElementById('birthday').value='';document.getElementById('constellation').value='';document.getElementById('mbti').value='';document.getElementById('goal').value='';document.getElementById('skill').value='';document.getElementById('interest').value='';document.getElementById('result').style.display='none';document.getElementById('copyBtn').style.display='none';localStorage.removeItem('nufe_form_save');alert('已重置');}
+</script>
+</body>
+</html>
